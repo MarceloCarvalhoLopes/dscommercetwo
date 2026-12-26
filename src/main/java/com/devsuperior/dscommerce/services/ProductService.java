@@ -1,6 +1,6 @@
 package com.devsuperior.dscommerce.services;
 
-import com.devsuperior.dscommerce.controllers.repositories.ProductRepository;
+import com.devsuperior.dscommerce.repositories.ProductRepository;
 import com.devsuperior.dscommerce.dto.ProductDto;
 import com.devsuperior.dscommerce.entities.Product;
 import com.devsuperior.dscommerce.services.exceptions.DataBaseException;
