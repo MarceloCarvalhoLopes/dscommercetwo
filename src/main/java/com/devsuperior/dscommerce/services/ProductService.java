@@ -1,7 +1,8 @@
 package com.devsuperior.dscommerce.services;
 
+import com.devsuperior.dscommerce.dto.ProductMinDTO;
 import com.devsuperior.dscommerce.repositories.ProductRepository;
-import com.devsuperior.dscommerce.dto.ProductDto;
+import com.devsuperior.dscommerce.dto.ProductDTO;
 import com.devsuperior.dscommerce.entities.Product;
 import com.devsuperior.dscommerce.services.exceptions.DataBaseException;
 import com.devsuperior.dscommerce.services.exceptions.ResourceNotFoundException;
@@ -21,10 +22,10 @@ public class ProductService {
     private ProductRepository productRepository;
 
     @Transactional(readOnly = true)
-    public ProductDto findById(Long id) {
+    public ProductDTO findById(Long id) {
         Product product = productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Resource not found"));
-        return new ProductDto(product);
+        return new ProductDTO(product);
 
 //        Optional<Product> result = productRepository.findById(id);
 //        Product product = result.get();
@@ -34,29 +35,29 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ProductDto> findAll(String name,Pageable pageable) {
+    public Page<ProductMinDTO> findAll(String name, Pageable pageable) {
         Page<Product> result = productRepository.searchByName(name,pageable);
-        return result.map(ProductDto::new);
+        return result.map(ProductMinDTO::new);
     }
 
 
     @Transactional
-    public ProductDto insert(ProductDto dto) {
+    public ProductDTO insert(ProductDTO dto) {
 
         Product product = new Product();
         copyDtoToEntity(dto, product);
         product = productRepository.save(product);
-        return new ProductDto(product);
+        return new ProductDTO(product);
     }
 
     @Transactional
-    public ProductDto update(Long id, ProductDto dto) {
+    public ProductDTO update(Long id, ProductDTO dto) {
 
         try {
             Product product = productRepository.getReferenceById(id);
             copyDtoToEntity(dto, product);
             product = productRepository.save(product);
-            return new ProductDto(product);
+            return new ProductDTO(product);
         } catch (EntityNotFoundException e) {
             throw new ResourceNotFoundException("Resource not found");
         }
@@ -78,7 +79,7 @@ public class ProductService {
 
     }
 
-    private void copyDtoToEntity(ProductDto dto, Product entity) {
+    private void copyDtoToEntity(ProductDTO dto, Product entity) {
         entity.setName(dto.getName());
         entity.setDescription(dto.getDescription());
         entity.setPrice(dto.getPrice());
