@@ -31,6 +31,9 @@ public class Order {
     @OneToMany(mappedBy = "id.order")
     private Set<OrderItem> items = new HashSet<>();
 
+    public Order() {
+    }
+
     public Order(Long id, Instant moment, OrderStatus status, User client) {
         this.id = id;
         this.moment = moment;
@@ -75,6 +78,10 @@ public class Order {
     }
     public List<Product> getProducts() {
         return items.stream().map(x -> x.getProduct()).toList();
+    }
+
+    public Payment getPayment() {
+        return payment;
     }
 
     @Override
